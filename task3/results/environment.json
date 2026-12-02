@@ -1,0 +1,20 @@
+{
+  "compiler": "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "flags": "-O3 -std=c++17 -Wall -Wextra -Wpedantic -fopenmp",
+  "system": "Linux 6.18.58.1-microsoft-standard-WSL2",
+  "cpu": "AMD Ryzen 5 7535HS with Radeon Graphics",
+  "logical_cpus": 12,
+  "eps": "0.00001",
+  "c": 0,
+  "case": "source",
+  "max_steps": "100000",
+  "repeats": 5,
+  "warmups": 1,
+  "ordering_seed": 3,
+  "openmp": {
+    "OMP_DYNAMIC": "FALSE",
+    "OMP_PLACES": "cores",
+    "OMP_PROC_BIND": "spread",
+    "OMP_THREAD_LIMIT": "12"
+  }
+}

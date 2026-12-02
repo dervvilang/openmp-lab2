@@ -1,4 +1,4 @@
-"""Сводная таблица и три графика из raw.csv. Нужен matplotlib."""
+"""сводная таблица и три графика из raw.csv. Нужен matplotlib."""
 import csv
 import math
 import os

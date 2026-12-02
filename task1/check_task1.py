@@ -1,4 +1,4 @@
-"""Проверка задачи 1 от запуска программы до разбора её результата. Только Python 3."""
+"""проверка задачи 1 от запуска программы до разбора её результата. Только Python 3."""
 import csv
 import io
 import math
@@ -33,7 +33,6 @@ def run(mode, n, seed=42, threads=1, env=ENV):
     return row
 
 
-# Геометрия проверяется на заданных точках, без участия генератора.
 with tempfile.TemporaryDirectory() as directory:
     test = Path(directory) / 'geometry.cpp'
     test.write_text('''#define main pi_cli_main
@@ -65,8 +64,6 @@ for n in (1, 2, 17, 100_003):
         assert run('par', n, threads=p)['hits'] == first['hits']
 print('PASS: sequential/par(1); small N; remainder; more threads than points; repeatability')
 
-# При N, кратном p, каждый поток static получает одинаковое число точек.
-# Последовательно воспроизводим каждый личный генератор и суммируем счётчики.
 for p in (2, 3, 4, 6, 8, 12):
     expected = sum(int(run('seq', 1000, 42 + t)['hits']) for t in range(p))
     assert int(run('par', 1000 * p, threads=p)['hits']) == expected

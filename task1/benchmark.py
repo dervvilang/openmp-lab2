@@ -1,4 +1,4 @@
-"""Измерения в Ubuntu: python3 task1/benchmark.py. Все повторы сохраняются."""
+"""измерения в Ubuntu: python3 task1/benchmark.py. Все повторы сохраняются."""
 import argparse
 import csv
 from datetime import datetime, timezone
@@ -25,7 +25,6 @@ env = {**os.environ, 'OMP_DYNAMIC': 'FALSE', 'OMP_PLACES': 'cores', 'OMP_PROC_BI
 binary = ROOT / 'build/pi'
 result_dir = ROOT / 'results'
 result_dir.mkdir(parents=True, exist_ok=True)
-# Сохраняем предыдущую серию, прежде чем записывать новую.
 if (result_dir / 'raw.csv').exists():
     archive = result_dir / 'history' / datetime.now(timezone.utc).strftime('%Y%m%d_%H%M%S_%f')
     archive.mkdir(parents=True)
